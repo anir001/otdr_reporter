@@ -1,0 +1,22 @@
+# Parser i wizualizator plików SOR - zależności
+
+# Parsowanie plików SOR
+pyotdr>=1.0.0
+
+# Interfejs webowy
+gradio>=4.0.0
+
+# Wizualizacja wykresów
+plotly>=5.0.0
+
+# Eksport wykresów do PNG
+kaleido>=0.2.0
+
+# Tabele danych
+pandas>=2.0.0
+
+# Szablony HTML
+jinja2>=3.0.0
+
+# Opcjonalnie: matplotlib fallback dla eksportu (jeśli kaleido niedostępne)
+matplotlib>=3.0.0

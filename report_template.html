@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+
+<style>
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+td, th {
+    border: 1px solid #000;
+    padding: 4px 6px;
+    vertical-align: middle;
+}
+
+.section {
+    font-weight: bold;
+    background: #eee;
+}
+
+.trace-box {
+    border: 1px solid #000;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.small {
+    font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- JOB -->
+<table>
+<tr><td colspan="4" class="section">Job</td></tr>
+
+<tr>
+<td width="20%">Job ID</td>
+<td width="30%">{{ job_id }}</td>
+<td width="20%">File</td>
+<td width="30%">{{ file }}</td>
+</tr>
+
+<tr>
+<td>Contractor</td>
+<td>{{ contractor }}</td>
+<td>Customer</td>
+<td>{{ customer }}</td>
+</tr>
+
+<tr>
+<td>Date</td>
+<td>{{ date }}</td>
+<td>Operator</td>
+<td>{{ operator }}</td>
+</tr>
+</table>
+
+<!-- CONFIGURATION -->
+<table>
+<tr><td colspan="4" class="section">Configuration</td></tr>
+
+<tr>
+<td width="20%">Wavelength (nm)</td>
+<td width="30%">{{ wavelength }}</td>
+<td width="20%">Range (m)</td>
+<td width="30%">{{ range }}</td>
+</tr>
+
+<tr>
+<td>Pulse (ns)</td>
+<td>{{ pulse }}</td>
+<td>Average</td>
+<td>{{ average }}</td>
+</tr>
+
+<tr>
+<td>Backscatter coeff (dB)</td>
+<td>{{ backscatter }}</td>
+<td>Loss threshold</td>
+<td>{{ loss_threshold }}</td>
+</tr>
+
+<tr>
+<td>Reflection threshold</td>
+<td>{{ reflection_threshold }}</td>
+<td>End threshold</td>
+<td>{{ end_threshold }}</td>
+</tr>
+
+<tr>
+<td>Index</td>
+<td>{{ index }}</td>
+<td>Resolution</td>
+<td>{{ resolution }}</td>
+</tr>
+</table>
+
+<!-- ORIGIN / END -->
+<table>
+<tr>
+<td colspan="2" class="section">Origin</td>
+<td colspan="2" class="section">End</td>
+</tr>
+
+<tr>
+<td width="20%">Location</td>
+<td width="30%">{{ origin_location }}</td>
+<td width="20%">Location</td>
+<td width="30%">{{ end_location }}</td>
+</tr>
+
+<tr>
+<td>Cable</td>
+<td>{{ origin_cable }}</td>
+<td>Cable</td>
+<td>{{ end_cable }}</td>
+</tr>
+
+<tr>
+<td>Fiber</td>
+<td>{{ origin_fiber }}</td>
+<td>Fiber</td>
+<td>{{ end_fiber }}</td>
+</tr>
+</table>
+
+<!-- COMMENT -->
+<table>
+<tr><td class="section">Comment</td></tr>
+<tr>
+<td>{{ comment }}</td>
+</tr>
+</table>
+
+<!-- TRACE -->
+<table>
+<tr><td class="section">Trace</td></tr>
+<tr>
+<td>
+<div class="trace-box">
+{% if trace_image_base64 %}
+<img src="data:image/png;base64,{{ trace_image_base64 }}" style="max-width:100%; max-height:100%;">
+{% elif trace_image %}
+<img src="{{ trace_image }}" style="max-width:100%; max-height:100%;">
+{% else %}
+<p>Brak obrazka trace</p>
+{% endif %}
+</div>
+</td>
+</tr>
+</table>
+
+<!-- EVENTS -->
+<table>
+<tr>
+<td colspan="6" class="section">Events</td>
+</tr>
+
+<tr>
+<th width="16.66%"></th>
+<th width="16.66%">A</th>
+<th width="16.66%">B</th>
+<th width="16.66%">A-B</th>
+<th width="16.66%"></th>
+<th width="16.66%"></th>
+</tr>
+
+<tr>
+<td>Location</td>
+<td>{{ event_a_location }} km</td>
+<td>{{ event_b_location }} km</td>
+<td>Distance</td>
+<td colspan="2">{{ event_distance }} km</td>
+</tr>
+
+<tr>
+<td>Loss</td>
+<td>{{ event_a_loss }} dB</td>
+<td>{{ event_b_loss }} dB</td>
+<td>Loss</td>
+<td colspan="2">{{ event_ab_loss }} dB</td>
+</tr>
+
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Slope</td>
+<td colspan="2">{{ event_slope }} dB/km</td>
+</tr>
+</table>
+
+
+</body>
+</html>
